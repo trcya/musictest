@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melody Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+
+    <div class="app-layout">
+        <!-- SIDEBAR (LEFT) -->
+        <nav class="sidebar glass" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-compact-disc fa-spin-hover"></i>
+                    <h2>Melody</h2>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li class="nav-item active" data-target="homeScreen" id="navHome">
+                    <i class="fas fa-home"></i> <span>Beranda</span>
+                </li>
+                <li class="nav-item" data-target="playerScreen" id="navPlayer">
+                    <i class="fas fa-play-circle"></i> <span>Sedang Diputar</span>
+                </li>
+                <li class="nav-item" data-target="libraryScreen" id="navLibrary">
+                    <i class="fas fa-list-music"></i> <span>Playlist</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- MAIN AREA (CENTER) -->
+        <main class="main-content" id="mainContent">
+
+            <!-- ====== BERANDA (HOME SCREEN) ====== -->
+            <div class="screen active" id="homeScreen">
+                <div class="home-header">
+                    <h1 id="homeTitle">Semua Lagu</h1>
+
+                    <div class="header-actions-right">
+                        <div class="search-bar">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Cari lagu / artis...">
+                        </div>
+
+                        <div class="action-buttons-group">
+                            <button class="btn-icon quick-add-btn" id="quickAddBtn" title="Tambah Banyak File (Auto)">
+                                <i class="fas fa-folder-plus"></i>
+                            </button>
+                            <input type="file" id="quickAddInput" accept="audio/*" multiple hidden>
+                            <button class="btn-icon add-btn" id="openModalBtn" title="Tambah / Edit Manual">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="playlist-header-actions hidden" id="currentPlaylistActions">
+                    <button class="btn-theme" id="addSongsToPlaylistBtn">
+                        <i class="fas fa-list-ul"></i> Kelola Lagu Playlist
+                    </button>
+                    <button class="btn-danger-outline" id="deletePlaylistBtn">
+                        <i class="fas fa-trash"></i> Hapus Playlist
+                    </button>
+                </div>
+
+                <div class="song-list-container glass">
+                    <div class="song-list-header">
+                        <div class="col-hashtag">#</div>
+                        <div class="col-title">Judul Lagu</div>
+                        <div class="col-artist">Artis</div>
+                        <div class="col-options"><i class="far fa-clock"></i> / Opsi</div>
+                    </div>
+                    <ul class="playlist-full" id="playlist">
+                        <li class="empty-state">
+                            <i class="fas fa-music"></i>
+                            <p>Memuat Database...</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ====== PLAYLISTS (LIBRARY SCREEN) ====== -->
+            <div class="screen" id="libraryScreen">
+                <div class="home-header" style="padding: 1.5rem; padding-bottom: 0;">
+                    <h1>Koleksi Playlist</h1>
+                    <div class="header-actions-right">
+                        <button class="btn-primary" id="createPlaylistBtnTop"
+                            style="width: auto; padding: 10px 20px; margin:0;">
+                            <i class="fas fa-plus"></i> Buat Playlist Baru
+                        </button>
+                    </div>
+                </div>
+                <div class="song-list-container glass"
+                    style="margin: 0 1.5rem 1.5rem 1.5rem; background:transparent; border:none; box-shadow:none;">
+                    <ul class="playlist-full" id="libraryPlaylistsList"
+                        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;">
+                        <!-- Dinamis JS -->
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <!-- ====== PLAYER SIDEBAR (RIGHT) ====== -->
+        <aside class="player-sidebar glass" id="playerSidebar">
+            <div class="player-sidebar-header">
+                <h3>Sedang Diputar</h3>
+            </div>
+
+            <div class="player-sidebar-content">
+                <div class="player-album-wrap">
+                    <div class="player-album-shadow"></div>
+                    <div class="player-album-img" id="albumArt">
+                        <div class="album-placeholder">
+                            <i class="fas fa-music"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="track-info-modern sidebar-info">
+                    <h1 id="trackTitle">Pilih Lagu</h1>
+                    <p id="trackArtist">Belum ada lagu dipilih</p>
+                </div>
+
+                <div class="track-meta-tags" id="trackMetaTags">
+                    <!-- Badge genre/info injeksi JS -->
+                </div>
+
+                <div class="player-sidebar-actions">
+                    <button class="btn-sidebar-lyrics" id="openLyricsBtn">
+                        <i class="fas fa-align-left"></i> Lihat Lirik Layar Penuh
+                    </button>
+                </div>
+
+                <div class="visualizer-container" id="visualizer">
+                    <div class="v-bar"></div>
+                    <div class="v-bar"></div>
+                    <div class="v-bar"></div>
+                    <div class="v-bar"></div>
+                    <div class="v-bar"></div>
+                    <div class="v-bar"></div>
+                    <div class="v-bar"></div>
+                    <div class="v-bar"></div>
+                    <div class="v-bar"></div>
+                </div>
+
+                <div class="up-next-container" id="upNextContainer">
+                    <span class="label-next">Berikutnya:</span>
+                    <div class="up-next-card glass">
+                        <div class="next-art-small" id="nextArtSmall"></div>
+                        <div class="next-info-small">
+                            <p id="nextTitleSmall">—</p>
+                            <span id="nextArtistSmall">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ====== BOTTOM PLAYBACK BAR ====== -->
+        <div class="bottom-playback-bar glass" id="bottomBar">
+            <div class="now-playing-mini">
+                <div class="mini-art" id="miniArt">
+                    <i class="fas fa-music"></i>
+                </div>
+                <div class="mini-info">
+                    <p class="mini-title" id="miniTitle">Belum diputar</p>
+                    <span class="mini-artist" id="miniArtist">—</span>
+                </div>
+            </div>
+
+            <div class="controls-center">
+                <div class="controls">
+                    <button class="btn-icon-small" id="prevBtn"><i class="fas fa-step-backward"></i></button>
+                    <button class="play-btn-main" id="playBtn">
+                        <i class="fas fa-play" id="playIcon"></i>
+                    </button>
+                    <button class="btn-icon-small" id="nextBtn"><i class="fas fa-step-forward"></i></button>
+                </div>
+                <div class="progress-wrapper-bottom">
+                    <span id="currentTime" class="time-stamp">0:00</span>
+                    <div class="progress-bar-wrapper" id="progressWrapper">
+                        <div class="progress-bar" id="progressBar"></div>
+                        <div class="progress-dot"></div>
+                    </div>
+                    <span id="totalTime" class="time-stamp">0:00</span>
+                </div>
+            </div>
+
+            <div class="controls-right">
+                <i class="fas fa-microphone" id="btnBottomLyrics" title="Lirik"></i>
+                <i class="fas fa-list" id="btnBottomQueue" title="Daftar Putar"></i>
+                <i class="fas fa-volume-up" id="volumeIcon"></i>
+                <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.01" value="0.7">
+                <i class="fas fa-expand" id="btnBottomFullscreen" title="Layar Penuh"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="songModal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3 id="modalTitle">Tambah Lagu</h3>
+                <button class="btn-icon close-btn" id="closeModalBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="songForm">
+                <input type="hidden" id="editIndex" value="-1">
+
+                <div class="form-tabs">
+                    <button type="button" class="tab-btn active" data-tab="info"><i class="fas fa-info-circle"></i>
+                        Info</button>
+                    <button type="button" class="tab-btn" data-tab="lyrics"><i class="fas fa-align-left"></i>
+                        Lirik</button>
+                </div>
+
+                <div class="tab-panel active" id="tab-info">
+                    <div class="form-group">
+                        <label>Audio File <span class="required">*</span></label>
+                        <div class="file-drop-area" id="audioDropArea">
+                            <i class="fas fa-music"></i>
+                            <span id="audioFileName">Pilih/Drag file mp3</span>
+                            <input type="file" id="songAudioInput" accept="audio/*" hidden>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="songNameInput">Judul <span class="required">*</span></label>
+                        <input type="text" id="songNameInput" placeholder="Judul lagu..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="songArtistInput">Artis</label>
+                        <input type="text" id="songArtistInput" placeholder="Nama artis...">
+                    </div>
+                    <div class="form-group">
+                        <label>Foto Cover</label>
+                        <div class="file-drop-area" id="photoDropArea">
+                            <div id="photoPreviewWrap">
+                                <i class="fas fa-image" id="photoPlaceholderIcon"></i>
+                                <img id="photoPreviewImg" class="photo-preview hidden">
+                            </div>
+                            <span id="photoFileName">Pilih Gambar</span>
+                            <input type="file" id="songPhotoInput" accept="image/*" hidden>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-panel" id="tab-lyrics">
+                    <div class="form-group">
+                        <label for="songLyricsInput">Lirik (LRC Support)</label>
+                        <textarea id="songLyricsInput" placeholder="[00:12.30] lirik..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-save"></i> Simpan Saja
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="createPlaylistModal">
+        <div class="modal-content glass" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3>Buat Playlist</h3><button class="btn-icon close-btn"
+                    onclick="document.getElementById('createPlaylistModal').classList.remove('active')"><i
+                        class="fas fa-times"></i></button>
+            </div>
+            <div class="form-group" style="text-align: left;">
+                <label>Nama Playlist</label>
+                <input type="text" id="playlistNameInput" placeholder="Contoh: Lagu Galau" autofocus>
+            </div>
+            <div class="form-group" style="text-align: left;">
+                <label>Cover Playlist</label>
+                <div class="file-drop-area" id="playlistPhotoDropArea"
+                    style="padding: 15px; border-style: dashed; background: rgba(255,255,255,0.03);">
+                    <i class="fas fa-camera"></i>
+                    <span id="playlistPhotoName">Pilih Gambar Cover</span>
+                    <input type="file" id="playlistPhotoInput" accept="image/*" hidden>
+                </div>
+            </div>
+            <div class="form-group" style="text-align: left;">
+                <label>Judul / Deskripsi</label>
+                <input type="text" id="playlistDescInput" placeholder="Opsoional...">
+            </div>
+            <button class="btn-primary" id="savePlaylistBtn">Simpan Playlist</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="pickSongsModal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3>Pilih Lagu</h3><button class="btn-icon close-btn"
+                    onclick="document.getElementById('pickSongsModal').classList.remove('active')"><i
+                        class="fas fa-times"></i></button>
+            </div>
+            <input type="text" id="pickSongsSearch" placeholder="Cari..."
+                style="width:100%; padding:10px; margin-bottom:10px;">
+            <div class="pick-songs-list" id="pickSongsList"></div>
+            <button class="btn-primary" id="savePickedSongsBtn">Simpan</button>
+        </div>
+    </div>
+
+    <audio id="audioPlayer" hidden></audio>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
+    <script src="app.js"></script>
+
+    <div class="lyrics-fullscreen" id="lyricsFullscreen">
+        <div class="player-bg-blur" id="lyricsBgBlur"></div>
+        <button class="lyrics-theme-btn" id="showThemePanelBtn" title="Ubah Warna Tema"><i
+                class="fas fa-palette"></i></button>
+        <button class="close-fullscreen-btn" id="hideLyricsBtn"><i class="fas fa-times"></i></button>
+
+        <div class="theme-panel" id="themePanel">
+            <h4>Kustomisasi Warna</h4>
+            <div class="color-option">
+                <label>Warna 1</label>
+                <input type="color" id="gradColor1" value="#8a2be2">
+            </div>
+            <div class="color-option">
+                <label>Warna 2</label>
+                <input type="color" id="gradColor2" value="#4b0082">
+            </div>
+            <div class="color-option">
+                <label>Warna 3</label>
+                <input type="color" id="gradColor3" value="#202035">
+            </div>
+            <button class="btn-reset-theme" id="resetThemeBtn">Reset ke Default</button>
+        </div>
+
+        <div class="lyrics-fullscreen-content">
+            <div class="lyrics-fs-header">
+                <div class="fs-art" id="fsArt"></div>
+                <div class="fs-info">
+                    <h2 id="fsTitle"></h2>
+                    <p id="fsArtist"></p>
+                </div>
+            </div>
+            <div class="lyrics-fs-stage" id="fsLyricsStage">
+                <div class="lyrics-empty" id="fsLyricsEmpty">
+                    <p>Belum ada lirik.</p>
+                </div>
+                <ul class="lyrics-lines fs-lines" id="fsLyricsLines"></ul>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
